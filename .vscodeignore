@@ -20,6 +20,9 @@ webpack.config.js
 syntaxes/tests/**
 syntaxes/test-grammars/**
 vendor/**
+icons/*.gif
+pnpm-lock.yaml
+yarn.lock
 
 # Include the bundled just-lsp WebAssembly module
 !wasm/**

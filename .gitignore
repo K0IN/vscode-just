@@ -16,8 +16,8 @@ node_modules
 # environment
 .env*
 
-# yarn
-yarn-error.log
+# pnpm
+*.log
 
 # other
 .DS_Store

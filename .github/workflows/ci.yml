@@ -22,7 +22,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "yarn"
+          cache: "pnpm"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -41,16 +46,16 @@ jobs:
           sudo apt-get install -y clang
 
       - name: Install dependencies
-        run: yarn install
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: yarn lint
+        run: pnpm lint
 
       - name: Build wasm
-        run: yarn build-wasm
+        run: pnpm build-wasm
 
       - name: Build
-        run: yarn pretest
+        run: pnpm pretest
 
       - name: Test grammar
-        run: yarn test-grammar
+        run: pnpm test-grammar

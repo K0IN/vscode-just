@@ -9,6 +9,7 @@
     "description": "Justfile syntax support for Visual Studio Code with a bundled WebAssembly language server",
     "license": "MIT",
     "version": "0.10.6",
+    "packageManager": "pnpm@10.25.0",
     "engines": {
         "node": ">=22 || ^20.9.0",
         "vscode": ">=1.94.0"
@@ -19,20 +20,20 @@
         "package": "webpack --mode production --devtool hidden-source-map",
         "compile": "tsc -p . --outDir out",
         "watch-tests": "tsc -p . -w --outDir out",
-        "pretest": "yarn translate && yarn compile && yarn compile-extension",
+        "pretest": "pnpm translate && pnpm compile && pnpm compile-extension",
         "test-extension": "vscode-test --disable-extensions",
         "test-grammar": "vscode-tmgrammar-snap syntaxes/tests/**/*.just -g syntaxes/test-grammars/JavaScript.tmLanguage.json -g syntaxes/test-grammars/MagicPython.tmLanguage.json -g syntaxes/test-grammars/MagicRegExp.tmLanguage.json -g syntaxes/test-grammars/perl.tmLanguage.json -g syntaxes/test-grammars/perl6.tmLanguage.json -g syntaxes/test-grammars/ruby.tmLanguage.json -g syntaxes/test-grammars/shell-unix-bash.tmLanguage.json -g syntaxes/test-grammars/TypeScript.tmLanguage.json",
-        "translate": "yarn --silent js-yaml syntaxes/just.tmLanguage.yml > syntaxes/just.tmLanguage.json",
+        "translate": "pnpm exec js-yaml syntaxes/just.tmLanguage.yml > syntaxes/just.tmLanguage.json",
         "format": "prettier --log-level warn .",
         "lint": "eslint . --cache --cache-location node_modules/.cache/eslint",
-        "gen-scopes": "yarn compile && node out/genScopes.js",
+        "gen-scopes": "pnpm compile && node out/genScopes.js",
         "build-wasm": "just build-wasm",
-        "vscode:prepublish": "yarn vscode:package",
-        "vscode:package": "yarn translate && yarn build-wasm && webpack --mode production --devtool hidden-source-map",
-        "vscode:bundle": "yarn vscode:package && vsce package",
-        "vscode:install": "yarn vscode:bundle && code --install-extension justlang-*.vsix",
-        "vscode:publish": "yarn vscode:bundle && vsce publish",
-        "install-deps": "yarn install"
+        "vscode:prepublish": "pnpm vscode:package",
+        "vscode:package": "pnpm translate && pnpm build-wasm && webpack --mode production --devtool hidden-source-map",
+        "vscode:bundle": "pnpm vscode:package && vsce package --no-dependencies",
+        "vscode:install": "pnpm vscode:bundle && code --install-extension justlang-*.vsix",
+        "vscode:publish": "pnpm vscode:bundle && vsce publish --no-dependencies",
+        "install-deps": "pnpm install"
     },
     "categories": [
         "Programming Languages"
@@ -209,9 +210,13 @@
         }
     },
     "devDependencies": {
+        "@eslint/eslintrc": "^3.1.0",
+        "@eslint/js": "^9.12.0",
         "@types/mocha": "^10.0.9",
         "@types/node": "^22.7.5",
         "@types/vscode": "^1.94.0",
+        "@typescript-eslint/eslint-plugin": "^8.57.2",
+        "@typescript-eslint/parser": "^8.57.2",
         "@vscode/test-cli": "^0.0.10",
         "@vscode/test-electron": "^2.4.1",
         "@vscode/vsce": "^3.7.1",
@@ -226,11 +231,17 @@
         "typescript-eslint": "^8.57.2",
         "vscode-tmgrammar-test": "^0.1.3",
         "webpack": "^5.93.0",
-        "webpack-cli": "^5.1.4"
+        "webpack-cli": "5.1.4"
     },
     "dependencies": {
         "@types/yargs-parser": "^21.0.3",
         "vscode-languageclient": "^9.0.1",
         "yargs-parser": "^21.1.1"
+    },
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "@vscode/vsce-sign",
+            "keytar"
+        ]
     }
 }

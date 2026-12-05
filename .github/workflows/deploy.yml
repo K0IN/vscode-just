@@ -20,6 +20,11 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -37,18 +42,18 @@ jobs:
           sudo apt-get install -y clang
 
       - name: Install dependencies
-        run: yarn install
+        run: pnpm install --frozen-lockfile
 
       - name: Bump version to match tag
         run: |
           echo "Bumping version to match tag ${{ github.ref }}"
           TAG_VERSION=${GITHUB_REF##*/}
-          yarn version --new-version "${TAG_VERSION#v}" --no-git-tag-version
+          pnpm version --new-version "${TAG_VERSION#v}" --no-git-tag-version
 
       - name: Build and Package
-        run: yarn vscode:bundle
+        run: pnpm vscode:bundle
 
       - name: Publish to VSCode Marketplace
         env:
           VSCE_PAT: ${{ secrets.VS_TOKEN }} # Use the marketplace token stored in GitHub Secrets
-        run: yarn vscode:publish
+        run: pnpm vscode:publish

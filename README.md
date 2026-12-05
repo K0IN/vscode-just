@@ -4,6 +4,8 @@ Syntax highlighting and language support for [`just`](https://github.com/casey/j
 
 [Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.justlang)
 
+![Demo](icons/Recording%202026-12-05%20at%2017.35.10.gif)
+
 ## What it does
 
 | Capability | What you get |
@@ -37,14 +39,14 @@ Or search "Just" in the Extensions panel.
 
 ## Build from source
 
-Prerequisites: Node.js 22, yarn, a Rust toolchain with the `wasm32-unknown-unknown` target, `wasm-bindgen-cli` 0.2.128, and clang.
+Prerequisites: Node.js 22, pnpm (via corepack), a Rust toolchain with the `wasm32-unknown-unknown` target, `wasm-bindgen-cli` 0.2.128, and clang.
 
 ```sh
 git clone --recurse-submodules https://github.com/K0IN/vscode-just.git
 cd vscode-just
-yarn install
-yarn build-wasm      # compiles the bundled just-lsp analyzer to wasm
-yarn vscode:bundle   # produces justlang-X.Y.Z.vsix
+pnpm install
+pnpm build-wasm      # compiles the bundled just-lsp analyzer to wasm
+pnpm vscode:bundle   # produces justlang-X.Y.Z.vsix
 code --install-extension justlang-X.Y.Z.vsix
 ```
 

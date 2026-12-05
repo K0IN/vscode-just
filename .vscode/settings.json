@@ -9,7 +9,7 @@
   },
 
   "search.exclude": {
-    "yarn.lock": true
+    "pnpm-lock.yaml": true
   },
   "search.useIgnoreFiles": true,
   "editor.codeActionsOnSave": {

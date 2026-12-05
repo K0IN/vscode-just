@@ -13,9 +13,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: "yarn"
-      - run: yarn install
-      - run: yarn lint
+          cache: "pnpm"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
         name: Lint
 
   build:
@@ -27,7 +30,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: "yarn"
+          cache: "pnpm"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
@@ -39,12 +45,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang
-      - run: yarn install
-      - run: yarn translate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm translate
         name: Translate grammar
-      - run: yarn build-wasm
+      - run: pnpm build-wasm
         name: Build wasm
-      - run: yarn vscode:bundle
+      - run: pnpm vscode:bundle
         name: Bundle extension
 
   test-grammar:
@@ -54,7 +60,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: "yarn"
-      - run: yarn install
-      - run: yarn test-grammar
+          cache: "pnpm"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test-grammar
         name: Test grammar

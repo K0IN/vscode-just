@@ -5,7 +5,7 @@
     "bugs": {
         "url": "https://github.com/K0IN/vscode-just/issues"
     },
-    "displayName": "Just",
+    "displayName": "Just Language Support",
     "description": "Justfile syntax support for Visual Studio Code with a bundled WebAssembly language server",
     "license": "MIT",
     "version": "0.10.6",

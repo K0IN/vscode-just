@@ -2,28 +2,24 @@
 default:
     just --list
 
-build +ARGS="":
-    docker compose build {{ ARGS }}
+build:
+    pnpm install --frozen-lockfile
 
 test +ARGS="":
-    docker compose run --rm dev /bin/sh -c \
-        "pnpm pretest"
-    docker compose run --rm dev /bin/sh -c \
-        "pnpm test-grammar {{ ARGS }}"
+    pnpm pretest
+    pnpm test-grammar {{ ARGS }}
 
 lint:
-    docker compose run --rm dev /bin/sh -c \
-        "just --fmt --unstable"
-    docker compose run --rm dev /bin/sh -c \
-        "pnpm lint --fix"
+    just --fmt --unstable
+    pnpm lint --fix
 
 translate:
-    docker compose run --rm dev /bin/sh -c "pnpm translate"
-    docker compose run --rm dev /bin/sh -c "pnpm gen-scopes"
+    pnpm translate
+    pnpm gen-scopes
 
 # Builds the bundled just-lsp WebAssembly module from the vendored submodule
 # and generates the wasm-bindgen nodejs glue + .wasm artifact into ./wasm.
-# Runs on the host (needs the Rust toolchain + clang), not in the dev container.
+# Needs the Rust toolchain (wasm32-unknown-unknown target), wasm-bindgen-cli, and clang.
 build-wasm:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -71,11 +67,4 @@ build-wasm:
 package +ARGS="":
     just translate
     just lint
-    docker compose run --rm dev /bin/sh -c \
-        "mkdir -p build && pnpm package && pnpm exec vsce package --out build/ {{ ARGS }}"
-
-console:
-    -docker compose run --rm dev /bin/sh
-
-down:
-    docker compose down
+    mkdir -p build && pnpm package && pnpm exec vsce package --out build/ {{ ARGS }}

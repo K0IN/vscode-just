@@ -36,7 +36,7 @@ export class RecipeTreeItem extends vscode.TreeItem {
         }
 
         this.command = {
-            command: 'vscode-just.goToRecipe',
+            command: 'just-language.goToRecipe',
             title: 'Go to Recipe',
             arguments: [this],
         };
@@ -67,7 +67,7 @@ export class JustfileGroup extends vscode.TreeItem {
         this.iconPath = new vscode.ThemeIcon('file-text');
 
         this.command = {
-            command: 'vscode-just.openJustfile',
+            command: 'just-language.openJustfile',
             title: 'Open File',
             arguments: [this],
         };

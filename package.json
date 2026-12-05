@@ -1,14 +1,14 @@
 {
-    "name": "vscode-just-syntax",
+    "name": "just-language",
     "publisher": "k0in",
     "repository": "https://github.com/K0IN/vscode-just",
     "bugs": {
         "url": "https://github.com/K0IN/vscode-just/issues"
     },
-    "displayName": "vscode-just",
+    "displayName": "Just",
     "description": "Justfile syntax support for Visual Studio Code with a bundled WebAssembly language server",
     "license": "MIT",
-    "version": "0.10.2",
+    "version": "0.10.4",
     "engines": {
         "node": ">=22 || ^20.9.0",
         "vscode": ">=1.94.0"
@@ -30,7 +30,7 @@
         "vscode:prepublish": "yarn vscode:package",
         "vscode:package": "yarn translate && yarn build-wasm && webpack --mode production --devtool hidden-source-map",
         "vscode:bundle": "yarn vscode:package && vsce package",
-        "vscode:install": "yarn vscode:bundle && code --install-extension vscode-just-syntax-*.vsix",
+        "vscode:install": "yarn vscode:bundle && code --install-extension just-language-*.vsix",
         "vscode:publish": "yarn vscode:bundle && vsce publish",
         "install-deps": "yarn install"
     },
@@ -50,7 +50,7 @@
                 "id": "just",
                 "aliases": [
                     "Just",
-                    "vscode-just"
+                    "justfile"
                 ],
                 "extensions": [
                     ".just",
@@ -82,22 +82,22 @@
         ],
         "configuration": {
             "properties": {
-                "vscode-just.justPath": {
+                "just-language.justPath": {
                     "type": "string",
                     "default": "just",
                     "description": "Path to just binary."
                 },
-                "vscode-just.runInTerminal": {
+                "just-language.runInTerminal": {
                     "type": "boolean",
                     "default": false,
                     "description": "Enable/disable running recipes in a terminal. If disabled, recipes will be logged to the extension output channel instead."
                 },
-                "vscode-just.useSingleTerminal": {
+                "just-language.useSingleTerminal": {
                     "type": "boolean",
                     "default": false,
                     "description": "If enabled along with runInTerminal, recipes will queued to run in a single terminal instance rather than creating a new terminal each time."
                 },
-                "vscode-just.logLevel": {
+                "just-language.logLevel": {
                     "type": "string",
                     "enum": [
                         "info",
@@ -108,7 +108,7 @@
                     "default": "info",
                     "description": "Set the log level. Recipe output is logged at the info level."
                 },
-                "vscode-just.contributeTasks": {
+                "just-language.contributeTasks": {
                     "type": "boolean",
                     "default": true,
                     "description": "Enable/disable contributing just recipes as VS Code tasks."
@@ -117,37 +117,37 @@
         },
         "commands": [
             {
-                "command": "vscode-just.formatDocument",
+                "command": "just-language.formatDocument",
                 "title": "Just: Format Document"
             },
             {
-                "command": "vscode-just.runRecipeFromTree",
+                "command": "just-language.runRecipeFromTree",
                 "title": "Just: Run Recipe",
                 "icon": "$(play)"
             },
             {
-                "command": "vscode-just.runRecipeWithArgsFromTree",
+                "command": "just-language.runRecipeWithArgsFromTree",
                 "title": "Just: Run Recipe with Arguments",
                 "icon": "$(terminal)"
             },
             {
-                "command": "vscode-just.refreshRecipes",
+                "command": "just-language.refreshRecipes",
                 "title": "Just: Refresh Recipes",
                 "icon": "$(refresh)"
             },
             {
-                "command": "vscode-just.openJustfile",
+                "command": "just-language.openJustfile",
                 "title": "Just: Go to Justfile",
                 "icon": "$(go-to-file)"
             },
             {
-                "command": "vscode-just.goToRecipe",
+                "command": "just-language.goToRecipe",
                 "title": "Just: Go to Recipe"
             }
         ],
         "taskDefinitions": [
             {
-                "type": "vscode-just",
+                "type": "just-language",
                 "when": "shellExecutionSupported",
                 "required": [
                     "task"
@@ -184,24 +184,24 @@
         "menus": {
             "view/title": [
                 {
-                    "command": "vscode-just.refreshRecipes",
+                    "command": "just-language.refreshRecipes",
                     "when": "view == justRecipes",
                     "group": "navigation"
                 }
             ],
             "view/item/context": [
                 {
-                    "command": "vscode-just.openJustfile",
+                    "command": "just-language.openJustfile",
                     "when": "view == justRecipes && viewItem == 'justfile'",
                     "group": "inline"
                 },
                 {
-                    "command": "vscode-just.runRecipeFromTree",
+                    "command": "just-language.runRecipeFromTree",
                     "when": "view == justRecipes && viewItem =~ /^recipe/",
                     "group": "inline"
                 },
                 {
-                    "command": "vscode-just.runRecipeWithArgsFromTree",
+                    "command": "just-language.runRecipeWithArgsFromTree",
                     "when": "view == justRecipes && viewItem == 'recipeWithParams'",
                     "group": "inline"
                 }

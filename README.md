@@ -1,8 +1,8 @@
-# vscode-just
+# Just
 
 Syntax highlighting and language support for [`just`](https://github.com/casey/just) in VS Code, with the [`just-lsp`](https://github.com/terror/just-lsp) language server bundled as a WebAssembly module.
 
-[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax)
+[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.just-language)
 
 ## What it does
 
@@ -27,18 +27,18 @@ Syntax highlighting and language support for [`just`](https://github.com/casey/j
 
 ## Install
 
-From the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax):
+From the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.just-language):
 
 ```
-ext install k0in.vscode-just-syntax
+ext install k0in.just-language
 ```
 
-Or search "vscode-just" in the Extensions panel.
+Or search "Just" in the Extensions panel.
 
 For open-source VS Code builds, download the `.vsix` from the [releases page](https://github.com/K0IN/vscode-just/releases) and install with:
 
 ```
-code --install-extension vscode-just-syntax-X.Y.Z.vsix
+code --install-extension just-language-X.Y.Z.vsix
 ```
 
 ## Usage
@@ -63,11 +63,11 @@ code --install-extension vscode-just-syntax-X.Y.Z.vsix
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `vscode-just.justPath` | `just` | Path to the `just` binary |
-| `vscode-just.runInTerminal` | `false` | Run recipes in a terminal instead of the output channel |
-| `vscode-just.useSingleTerminal` | `false` | Reuse a single terminal for recipe runs |
-| `vscode-just.logLevel` | `info` | Log level (`info`, `warning`, `error`, `none`) |
-| `vscode-just.contributeTasks` | `true` | Contribute recipes as VS Code tasks |
+| `just-language.justPath` | `just` | Path to the `just` binary |
+| `just-language.runInTerminal` | `false` | Run recipes in a terminal instead of the output channel |
+| `just-language.useSingleTerminal` | `false` | Reuse a single terminal for recipe runs |
+| `just-language.logLevel` | `info` | Log level (`info`, `warning`, `error`, `none`) |
+| `just-language.contributeTasks` | `true` | Contribute recipes as VS Code tasks |
 
 ## License
 

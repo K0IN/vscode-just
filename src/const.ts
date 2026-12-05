@@ -1,4 +1,4 @@
-export const EXTENSION_NAME = 'vscode-just';
+export const EXTENSION_NAME = 'just-language';
 export const COMMANDS = {
     formatDocument: `${EXTENSION_NAME}.formatDocument`,
     runRecipeFromTree: `${EXTENSION_NAME}.runRecipeFromTree`,

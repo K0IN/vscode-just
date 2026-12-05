@@ -63,7 +63,7 @@ export class RecipeCodeLensProvider
   ): vscode.CodeLens {
     return new vscode.CodeLens(range, {
       title: '▶ Run',
-      command: 'vscode-just.runRecipeFromTree',
+      command: 'just-language.runRecipeFromTree',
       arguments: [this.recipeArg(name, justfilePath)],
     });
   }
@@ -75,7 +75,7 @@ export class RecipeCodeLensProvider
   ): vscode.CodeLens {
     return new vscode.CodeLens(range, {
       title: '▶ Run with args',
-      command: 'vscode-just.runRecipeWithArgsFromTree',
+      command: 'just-language.runRecipeWithArgsFromTree',
       arguments: [this.recipeArg(name, justfilePath)],
     });
   }

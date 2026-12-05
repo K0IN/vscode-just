@@ -35,9 +35,16 @@ ext install k0in.justlang
 
 Or search "Just" in the Extensions panel.
 
-For open-source VS Code builds, download the `.vsix` from the [releases page](https://github.com/K0IN/vscode-just/releases) and install with:
+## Build from source
 
-```
+Prerequisites: Node.js 22, yarn, a Rust toolchain with the `wasm32-unknown-unknown` target, `wasm-bindgen-cli` 0.2.128, and clang.
+
+```sh
+git clone --recurse-submodules https://github.com/K0IN/vscode-just.git
+cd vscode-just
+yarn install
+yarn build-wasm      # compiles the bundled just-lsp analyzer to wasm
+yarn vscode:bundle   # produces justlang-X.Y.Z.vsix
 code --install-extension justlang-X.Y.Z.vsix
 ```
 

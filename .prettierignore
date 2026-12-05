@@ -3,3 +3,8 @@
 *.md
 *.snap
 syntaxes/test-grammars/*
+vendor/**
+wasm/**
+out/**
+dist/**
+node_modules/**

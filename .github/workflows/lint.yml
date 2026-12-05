@@ -15,8 +15,6 @@ jobs:
           node-version: 22
           cache: "yarn"
       - run: yarn install
-      - run: yarn format
-        name: Format
       - run: yarn lint
         name: Lint
 

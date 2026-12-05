@@ -21,6 +21,7 @@
         "compile": "tsc -p . --outDir out",
         "pretest": "pnpm translate && pnpm compile && pnpm compile-extension",
         "test-grammar": "vscode-tmgrammar-snap syntaxes/tests/**/*.just -g syntaxes/test-grammars/JavaScript.tmLanguage.json -g syntaxes/test-grammars/MagicPython.tmLanguage.json -g syntaxes/test-grammars/MagicRegExp.tmLanguage.json -g syntaxes/test-grammars/perl.tmLanguage.json -g syntaxes/test-grammars/perl6.tmLanguage.json -g syntaxes/test-grammars/ruby.tmLanguage.json -g syntaxes/test-grammars/shell-unix-bash.tmLanguage.json -g syntaxes/test-grammars/TypeScript.tmLanguage.json",
+        "test": "node --test \"test/**/*.test.js\"",
         "translate": "pnpm exec js-yaml syntaxes/just.tmLanguage.yml > syntaxes/just.tmLanguage.json",
         "lint": "eslint . --cache --cache-location node_modules/.cache/eslint",
         "gen-scopes": "pnpm compile && node out/genScopes.js",

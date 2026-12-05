@@ -82,8 +82,8 @@ export class RecipeDecorationProvider implements vscode.FileDecorationProvider {
             return undefined;
         }
 
-        const query = JSON.parse(uri.query || '{}');
-        const hasParams = query.p === '1';
+        const params = new URLSearchParams(uri.query);
+        const hasParams = params.get('p') === '1';
 
         if (hasParams) {
             return {

@@ -47,7 +47,27 @@ const config = [
   },
 ];
 
-export default tseslint.config(...config, {
-  files: ['eslint.config.mjs', 'webpack.config.mjs'],
-  extends: [tseslint.configs.disableTypeChecked],
-});
+export default tseslint.config(
+  ...config,
+  {
+    files: ['eslint.config.mjs', 'webpack.config.mjs'],
+    extends: [tseslint.configs.disableTypeChecked],
+  },
+  {
+    files: ['test/**/*.js'],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: {
+        require: 'readonly',
+        module: 'writable',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+        process: 'readonly',
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+);

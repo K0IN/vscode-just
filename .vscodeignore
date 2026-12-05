@@ -19,6 +19,7 @@ tsconfig.json
 webpack.config.js
 syntaxes/tests/**
 syntaxes/test-grammars/**
+test/**
 vendor/**
 icons/*.gif
 pnpm-lock.yaml

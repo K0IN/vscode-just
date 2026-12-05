@@ -48,6 +48,6 @@ const config = [
 ];
 
 export default tseslint.config(...config, {
-  files: ['.vscode-test.mjs', 'eslint.config.mjs', 'webpack.config.mjs'],
+  files: ['eslint.config.mjs', 'webpack.config.mjs'],
   extends: [tseslint.configs.disableTypeChecked],
 });

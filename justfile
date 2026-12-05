@@ -8,17 +8,12 @@ build +ARGS="":
 test +ARGS="":
     docker compose run --rm dev /bin/sh -c \
         "pnpm pretest"
-    # TODO: setup xvfb for running tests in container/ci
-    # docker compose run --rm dev /bin/sh -c \
-    #     "xvfb-run -a pnpm test-extension {{ ARGS }}"
     docker compose run --rm dev /bin/sh -c \
         "pnpm test-grammar {{ ARGS }}"
 
 lint:
     docker compose run --rm dev /bin/sh -c \
         "just --fmt --unstable"
-    docker compose run --rm dev /bin/sh -c \
-        "pnpm format --write"
     docker compose run --rm dev /bin/sh -c \
         "pnpm lint --fix"
 

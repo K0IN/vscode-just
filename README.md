@@ -1,128 +1,76 @@
 # vscode-just
 
-![license](https://img.shields.io/github/license/K0IN/vscode-just?style=flat-square)
-![ci](https://github.com/K0IN/vscode-just/actions/workflows/ci.yml/badge.svg?branch=main)
-[![Gitmoji](https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?style=flat-square)](https://gitmoji.dev)
+Syntax highlighting and language support for [`just`](https://github.com/casey/just) in VS Code, with the [`just-lsp`](https://github.com/terror/just-lsp) language server bundled as a WebAssembly module — no native binary, no separate install.
 
-VSCode syntax highlighting and language support for the [just](https://github.com/casey/just) language, with a **bundled WebAssembly language server** — no native `just-lsp` installation required.
+[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax)
 
-Contents:
+## What it does
 
-- [Features](#features)
-- [Known Issues](#known-issues)
-- [Publishing](#publishing)
-- [Roadmap](#roadmap)
-- [References](#references)
+| Capability | What you get |
+| --- | --- |
+| Syntax highlighting | Full `just` grammar: comments, settings, variables, strings and `{{ interpolation }}`, recipes (attributes, names, params, dependencies), builtins, constants, operators |
+| Embedded languages | Shell, Python, JavaScript, TypeScript, Ruby, Perl, and Deno recipe bodies |
+| Diagnostics | Inline errors and warnings from the bundled analyzer — undefined identifiers, unused variables and recipe parameters, syntax errors, and more |
+| Hover | Definition summaries and documentation on hover |
+| Recipe tree | A "Just Recipes" activity-bar view listing every recipe in the workspace, grouped by justfile |
+| Code lenses | Run / Run with arguments above each recipe |
+| File decorations | Recipe counts shown on justfiles in the explorer |
+| Tasks | Recipes exposed as VS Code tasks |
+| Run recipes | From the tree, code lens, or command palette; with or without arguments; in a terminal or the output channel |
+| Format on save | Uses the `just` binary to format justfiles |
 
-## Features
+## What it contributes
 
-Basic syntax highlighting for `just` files:
+- **Bundled language server.** `just-lsp` is compiled to `wasm32-unknown-unknown` and shipped inside the extension, so diagnostics and hover work out of the box with nothing to install.
+- **Recipe runner.** Recipes are first-class: run them, pass arguments, and see them in the task system.
+- **Workspace navigation.** Jump between justfiles and recipes from the tree, code lenses, and commands.
 
-- Comments
-- Variable assignment and settings
-- Strings & interpolation blocks
-- Recipes: recipe attributes, names, params and dependencies
-- Keywords, constants and operators
-- Some embedded languages
-- In-process language server powered by [just-lsp](https://github.com/terror/just-lsp) compiled to WebAssembly (diagnostics + hover), bundled with the extension — **no native install needed**
+## Install
 
-Commands:
+From the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax):
 
-- Format on save
-- Run recipe
-- Task running
+```
+ext install k0in.vscode-just-syntax
+```
 
-Demo:
+Or search "vscode-just" in the Extensions panel.
 
--  VSCode with `just` syntax highlighting
-   <img src="./assets/example.png" style="max-width: 75%;" alt="syntax highlight example" />
+For open-source VS Code builds, download the `.vsix` from the [releases page](https://github.com/K0IN/vscode-just/releases) and install with:
 
-- GitHub syntax highlighting
-    
-    ```just
-    # Demo
+```
+code --install-extension vscode-just-syntax-X.Y.Z.vsix
+```
 
-    set tempdir := "/tmp"
+## Usage
 
-    export MY_VAR := `./my_script.sh`
+1. Open a `justfile` (or any `*.just` file).
+2. Hover over a recipe or variable to see its documentation.
+3. Errors and warnings appear inline as you type.
+4. Use the **Just Recipes** view, code lenses, or the command palette to run recipes.
 
-    [confirm("Continue?")]
-    @foo PARAM_1="hello" PARAM_2="world" +ARGS="":
-        echo {{ PARAM_1 }} {{ PARAM_2 }} {{ ARGS }}
+## Commands
 
-    python:
-        #!/usr/bin/env python3
-        print('Hello from python!')
+| Command | Description |
+| --- | --- |
+| `Just: Format Document` | Format the current justfile |
+| `Just: Run Recipe` | Run a recipe |
+| `Just: Run Recipe with Arguments` | Run a recipe, prompting for each parameter |
+| `Just: Refresh Recipes` | Refresh the recipe tree |
+| `Just: Go to Justfile` | Open the justfile a recipe belongs to |
+| `Just: Go to Recipe` | Jump to a recipe definition |
 
-    ```
+## Settings
 
-## Known Issues
+| Setting | Default | Description |
+| --- | --- | --- |
+| `vscode-just.justPath` | `just` | Path to the `just` binary |
+| `vscode-just.runInTerminal` | `false` | Run recipes in a terminal instead of the output channel |
+| `vscode-just.useSingleTerminal` | `false` | Reuse a single terminal for recipe runs |
+| `vscode-just.logLevel` | `info` | Log level (`info`, `warning`, `error`, `none`) |
+| `vscode-just.contributeTasks` | `true` | Contribute recipes as VS Code tasks |
 
-This extension does simple and/or best effort syntax highlighting. It is not intended to be 100% comprehensive, but rather provide a good enough experience for most users. That being said, if you find a bug or missing feature, please open an issue or a pull request.
+## License
 
-### Nesting and scoping
+MIT — see [LICENSE](LICENSE).
 
-Since expressions can have deep nesting and we cannot tell the scope based on indentation or other markers, we run into the following issues. These are limitations of TextMate grammars and is not easily fixable. 
-
-- Expression and recipe specific rules pollute the global repository scopes, meaning we apply `just` highlighting within recipe bodies. This means `just` keywords/operators/etc, like `if`, will highlight everywhere. This is necessary to highlight expressions correctly elsewhere.
-
-- Some nested expressions will break due to lack of awareness of depth and preemptively match a closing character. Ex.
-
-    ```just
-    echo {{ '{{ string }}' }}
-    ```
-
-    will echo `{{ string }}` since braces within the string are escaped and part of the string's scope. Textmate can't handle this without a full parser, so will match on the first closing brace it finds.
-
-- Line breaking and expressions that span multiple lines may not highlight correctly. As a simple example
-
-    ```just
-    foo param1 \
-        param2='foo':
-    echo {{param1}} {{param2}}
-    ```
-
-## Publishing
-
-This extension is available on the following marketplaces:
-
-- [VSCode](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax)
-- [OpenVSX](https://open-vsx.org/extension/k0in/vscode-just-syntax)
-
-If you are using an open source build of VSCode, you might need to install the extension manually. To do so:
-
-1. Navigate to the latest [release](https://github.com/K0IN/vscode-just/releases) and download the `.vsix` file.
-2. Copy the file to your `.vscode/extensions` directory.
-3. Install via the command line: `code --install-extension .vscode/extensions/vscode-just-syntax-X.Y.Z.vsix`
-
-## Roadmap
-
-Outstanding:
-
-- [ ] Improve handling of recipe body highlighting
-- [ ] Improve handling of embedded languages
-- [ ] Inline command runner
-- [ ] Support code outline
-
-Completed:
-
-- [x] Initial release
-- [x] Update with new `just` releases
-- [x] Migrate to `yaml` grammar for composability and readability
-- [x] Add snapshot testing
-- [x] Publish to [open source marketplaces](https://open-vsx.org/)
-- [x] Format on save
-- [x] Run recipe
-- [x] Default formatter support
-- [x] Bundle [just-lsp](https://github.com/terror/just-lsp) as a WebAssembly module (no native install)
-
-## References
-
-- [TextMate Language Grammars](https://macromates.com/manual/en/language_grammars)
-
-- Previous iterations on `just` syntax grammars
-  - [shellock/vscode-just](https://github.com/skellock/vscode-just)
-  - [sclu1034/vscode-just](https://github.com/sclu1034/vscode-just/)
-- [Example language grammars](https://github.com/microsoft/vscode-textmate/tree/09effd8b7429b71010e0fa34ea2e16e622692946/test-cases/themes/syntaxes)
-- [Just manual](https://just.systems/man/en/)
-- [Packaging and publishing extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
+The bundled `just-lsp` analyzer is CC0-1.0 (public domain); its vendored tree-sitter grammar is Apache-2.0. Both permit redistribution.

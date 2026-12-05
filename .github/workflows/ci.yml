@@ -56,3 +56,6 @@ jobs:
 
       - name: Test grammar
         run: pnpm test-grammar
+
+      - name: Unit tests
+        run: pnpm test

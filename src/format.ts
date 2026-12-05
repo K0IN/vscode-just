@@ -2,7 +2,7 @@ import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 
 import { getLogger } from './logger';
-import { getJustPath } from './utils';
+import { getJustPath, shellQuote } from './utils';
 
 const execAsync = promisify(exec);
 const LOGGER = getLogger();
@@ -23,7 +23,7 @@ export const formatJustfileTempFile = async (content: string): Promise<string> =
 
   try {
     await fs.writeFile(tmpFile, content, 'utf8');
-    const { stdout } = await execAsync(`${getJustPath()} --dump`, {
+    const { stdout } = await execAsync(`${shellQuote(getJustPath())} --dump`, {
       cwd: tmpDir,
       maxBuffer: 10 * 1024 * 1024,
     });

@@ -20,6 +20,8 @@ tsconfig.json
 webpack.config.js
 syntaxes/tests/**
 syntaxes/test-grammars/**
+vendor/**
+scripts/**
 
-# Explicitly include bin directory for bundled just-lsp binaries
-!bin/**
+# Include the bundled just-lsp WebAssembly module
+!wasm/**

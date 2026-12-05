@@ -1,12 +1,12 @@
 {
     "name": "vscode-just-syntax",
-    "publisher": "nefrob",
-    "repository": "https://github.com/nefrob/vscode-just",
+    "publisher": "k0in",
+    "repository": "https://github.com/K0IN/vscode-just",
     "bugs": {
-        "url": "https://github.com/nefrob/vscode-just/issues"
+        "url": "https://github.com/K0IN/vscode-just/issues"
     },
     "displayName": "vscode-just",
-    "description": "Justfile syntax support for Visual Studio Code",
+    "description": "Justfile syntax support for Visual Studio Code with a bundled WebAssembly language server",
     "license": "MIT",
     "version": "0.10.2",
     "engines": {
@@ -25,7 +25,14 @@
         "translate": "yarn --silent js-yaml syntaxes/just.tmLanguage.yml > syntaxes/just.tmLanguage.json",
         "format": "prettier  --log-level warn --cache .",
         "lint": "eslint . --cache --cache-location node_modules/.cache/eslint",
-        "gen-scopes": "yarn compile && node out/genScopes.js"
+        "gen-scopes": "yarn compile && node out/genScopes.js",
+        "build-wasm": "just build-wasm",
+        "vscode:prepublish": "yarn vscode:package",
+        "vscode:package": "yarn translate && yarn build-wasm && webpack --mode production --devtool hidden-source-map",
+        "vscode:bundle": "yarn vscode:package && vsce package",
+        "vscode:install": "yarn vscode:bundle && code --install-extension vscode-just-syntax-*.vsix",
+        "vscode:publish": "yarn vscode:bundle && vsce publish",
+        "install-deps": "yarn install"
     },
     "categories": [
         "Programming Languages"
@@ -79,11 +86,6 @@
                     "type": "string",
                     "default": "just",
                     "description": "Path to just binary."
-                },
-                "vscode-just.lspPath": {
-                    "type": "string",
-                    "default": "just-lsp",
-                    "description": "Path to just-lsp binary."
                 },
                 "vscode-just.runInTerminal": {
                     "type": "boolean",

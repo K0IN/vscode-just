@@ -1,0 +1,3 @@
+[submodule "vendor/just-lsp"]
+	path = vendor/just-lsp
+	url = https://github.com/terror/just-lsp.git

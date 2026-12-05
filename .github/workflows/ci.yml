@@ -10,17 +10,35 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "yarn"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install just
+        uses: extractions/setup-just@v3
+
+      - name: Install wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --version 0.2.128 --locked
+
+      - name: Install clang (tree-sitter C parser)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
 
       - name: Install dependencies
         run: yarn install
@@ -31,10 +49,11 @@ jobs:
       - name: Lint
         run: yarn lint
 
+      - name: Build wasm
+        run: yarn build-wasm
+
       - name: Build
         run: yarn pretest
-
-      # TODO: add integration tests when we have them
 
       - name: Test grammar
         run: yarn test-grammar

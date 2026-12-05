@@ -1,0 +1,62 @@
+name: Lint and Test Extension
+
+on:
+  push:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "yarn"
+      - run: yarn install
+      - run: yarn format
+        name: Format
+      - run: yarn lint
+        name: Lint
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "yarn"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install just
+        uses: extractions/setup-just@v3
+      - name: Install wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --version 0.2.128 --locked
+      - name: Install clang (tree-sitter C parser)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+      - run: yarn install
+      - run: yarn translate
+        name: Translate grammar
+      - run: yarn build-wasm
+        name: Build wasm
+      - run: yarn vscode:bundle
+        name: Bundle extension
+
+  test-grammar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "yarn"
+      - run: yarn install
+      - run: yarn test-grammar
+        name: Test grammar

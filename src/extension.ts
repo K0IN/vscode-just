@@ -8,7 +8,7 @@ import { COMMANDS, EXTENSION_NAME, SETTINGS } from './const';
 import { formatJustfileTempFile } from './format';
 import { getLauncher } from './launcher';
 import { getLogger } from './logger';
-import { createLanguageClient, stopLanguageClient } from './lsp';
+import { startWasmAnalyzer, stopWasmAnalyzer } from './lsp';
 import {
     JustfileGroup,
     RecipeDecorationProvider,
@@ -242,14 +242,16 @@ export const activate = (context: vscode.ExtensionContext) => {
         ),
     );
 
-    createLanguageClient();
+    context.subscriptions.push(
+        ...startWasmAnalyzer(context.extensionPath),
+    );
 };
 
 export const deactivate = () => {
     console.debug(`${EXTENSION_NAME} deactivated`);
     getLogger().dispose();
     getLauncher().dispose();
-    stopLanguageClient();
+    stopWasmAnalyzer();
 };
 
 const asyncExec = promisify(exec);

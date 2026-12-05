@@ -23,7 +23,7 @@ const config = [
     'plugin:@typescript-eslint/recommended',
     'prettier',
   ),
-  { ignores: ['.vscode-test', '**/build/', '**/dist/', '**/node_modules/', '**/out/'] },
+  { ignores: ['.vscode-test', '**/build/', '**/dist/', '**/node_modules/', '**/out/', 'vendor/**', 'wasm/**'] },
   {
     plugins: {
       '@typescript-eslint': typescriptEslint,

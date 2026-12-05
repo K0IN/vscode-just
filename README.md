@@ -1,19 +1,17 @@
 # vscode-just
 
-![license](https://img.shields.io/github/license/nefrob/vscode-just?style=flat-square)
-![ci](https://github.com/nefrob/vscode-just/actions/workflows/ci.yml/badge.svg?branch=main)
+![license](https://img.shields.io/github/license/K0IN/vscode-just?style=flat-square)
+![ci](https://github.com/K0IN/vscode-just/actions/workflows/ci.yml/badge.svg?branch=main)
 [![Gitmoji](https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?style=flat-square)](https://gitmoji.dev)
 
-VSCode syntax highlighting extension for the [just](https://github.com/casey/just) language.
+VSCode syntax highlighting and language support for the [just](https://github.com/casey/just) language, with a **bundled WebAssembly language server** — no native `just-lsp` installation required.
 
 Contents:
 
 - [Features](#features)
 - [Known Issues](#known-issues)
 - [Publishing](#publishing)
-- [Release Notes](#release-notes)
 - [Roadmap](#roadmap)
-- [Contributing](#contributing)
 - [References](#references)
 
 ## Features
@@ -26,7 +24,7 @@ Basic syntax highlighting for `just` files:
 - Recipes: recipe attributes, names, params and dependencies
 - Keywords, constants and operators
 - Some embedded languages
-- Integration with [just-lsp](https://github.com/terror/just-lsp)
+- In-process language server powered by [just-lsp](https://github.com/terror/just-lsp) compiled to WebAssembly (diagnostics + hover), bundled with the extension — **no native install needed**
 
 Commands:
 
@@ -65,7 +63,7 @@ This extension does simple and/or best effort syntax highlighting. It is not int
 ### Nesting and scoping
 
 Since expressions can have deep nesting and we cannot tell the scope based on indentation or other markers, we run into the following issues. These are limitations of TextMate grammars and is not easily fixable. 
-  
+
 - Expression and recipe specific rules pollute the global repository scopes, meaning we apply `just` highlighting within recipe bodies. This means `just` keywords/operators/etc, like `if`, will highlight everywhere. This is necessary to highlight expressions correctly elsewhere.
 
 - Some nested expressions will break due to lack of awareness of depth and preemptively match a closing character. Ex.
@@ -88,18 +86,14 @@ Since expressions can have deep nesting and we cannot tell the scope based on in
 
 This extension is available on the following marketplaces:
 
-- [VSCode](https://marketplace.visualstudio.com/items?itemName=nefrob.vscode-just-syntax)
-- [OpenVSX](https://open-vsx.org/extension/nefrob/vscode-just-syntax)
+- [VSCode](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax)
+- [OpenVSX](https://open-vsx.org/extension/k0in/vscode-just-syntax)
 
 If you are using an open source build of VSCode, you might need to install the extension manually. To do so:
 
-1. Navigate to the latest [release](https://github.com/nefrob/vscode-just/releases) and download the `.vsix` file.
+1. Navigate to the latest [release](https://github.com/K0IN/vscode-just/releases) and download the `.vsix` file.
 2. Copy the file to your `.vscode/extensions` directory.
-3. Install via the command line: `code --install-extension .vscode/extensions/vscode-just-X.Y.Z.vsix`
-
-## Release Notes
-
-See [CHANGELOG.md](CHANGELOG.md).
+3. Install via the command line: `code --install-extension .vscode/extensions/vscode-just-syntax-X.Y.Z.vsix`
 
 ## Roadmap
 
@@ -120,11 +114,7 @@ Completed:
 - [x] Format on save
 - [x] Run recipe
 - [x] Default formatter support
-- [x] Integrate [just-lsp](https://github.com/terror/just-lsp)
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+- [x] Bundle [just-lsp](https://github.com/terror/just-lsp) as a WebAssembly module (no native install)
 
 ## References
 

@@ -1,0 +1,54 @@
+name: Deploy Extension
+
+on:
+  push:
+    tags:
+      - v*
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install just
+        uses: extractions/setup-just@v3
+
+      - name: Install wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --version 0.2.128 --locked
+
+      - name: Install clang (tree-sitter C parser)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Bump version to match tag
+        run: |
+          echo "Bumping version to match tag ${{ github.ref }}"
+          TAG_VERSION=${GITHUB_REF##*/}
+          yarn version --new-version "${TAG_VERSION#v}" --no-git-tag-version
+
+      - name: Build and Package
+        run: yarn vscode:bundle
+
+      - name: Publish to VSCode Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VS_TOKEN }} # Use the marketplace token stored in GitHub Secrets
+        run: yarn vscode:publish

@@ -5,6 +5,10 @@
  */
 'use strict';
 
+// Mutable state tests can override (e.g. findFiles results).
+const vscodeStubState = {
+    findFilesResult: undefined,
+};
 class TreeItem {
     constructor(label, collapsibleState) {
         this.label = label;
@@ -58,7 +62,7 @@ const vscode = {
     workspace: {
         workspaceFolders: undefined,
         getConfiguration: () => ({ get: () => undefined }),
-        findFiles: async () => [],
+        findFiles: async () => vscodeStubState.findFilesResult || [],
         getWorkspaceFolder: () => undefined,
         onDidChangeConfiguration: () => ({ dispose() {} }),
         onDidSaveTextDocument: () => ({ dispose() {} }),
@@ -145,3 +149,4 @@ const vscode = {
 };
 
 module.exports = vscode;
+module.exports.__state = vscodeStubState;

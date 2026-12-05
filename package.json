@@ -43,7 +43,6 @@
         "justfile",
         "scripts"
     ],
-    "icon": "icons/robot.png",
     "main": "./dist/extension.js",
     "contributes": {
         "languages": [
@@ -59,11 +58,7 @@
                     "justfile",
                     "Justfile"
                 ],
-                "configuration": "./language-configuration.json",
-                "icon": {
-                    "light": "./icons/robot.png",
-                    "dark": "./icons/robot.png"
-                }
+                "configuration": "./language-configuration.json"
             }
         ],
         "grammars": [
@@ -170,7 +165,7 @@
                 {
                     "id": "just-recipes",
                     "title": "Just Recipes",
-                    "icon": "icons/robot.png"
+                    "icon": "$(book)"
                 }
             ]
         },

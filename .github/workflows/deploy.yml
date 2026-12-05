@@ -34,7 +34,10 @@ jobs:
       - name: Install clang (tree-sitter C parser)
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang
+          sudo apt-get install -y clang librsvg2-bin
+
+      - name: Render icon from SVG
+        run: rsvg-convert -w 256 -h 256 icons/just-icon.svg -o icons/robot.png
 
       - name: Install dependencies
         run: yarn install

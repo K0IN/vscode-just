@@ -4,7 +4,7 @@ import { promisify } from 'util';
 import * as vscode from 'vscode';
 
 import { RecipeParameter, RecipeParsed, RecipeResponse } from './types';
-import { getJustPath } from './utils';
+import { getJustPath, shellQuote } from './utils';
 
 const asyncExec = promisify(exec);
 
@@ -173,7 +173,7 @@ export class RecipeTreeDataProvider implements vscode.TreeDataProvider<vscode.Tr
 
         try {
             const { stdout } = await asyncExec(
-                `${getJustPath()} --justfile "${justfilePath}" --dump --dump-format=json`,
+                `${shellQuote(getJustPath())} --justfile ${shellQuote(justfilePath)} --dump --dump-format=json`,
             );
 
             const data = JSON.parse(stdout);

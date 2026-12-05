@@ -221,11 +221,6 @@
         "webpack": "^5.93.0",
         "webpack-cli": "5.1.4"
     },
-    "dependencies": {
-        "@types/yargs-parser": "^21.0.3",
-        "vscode-languageclient": "^9.0.1",
-        "yargs-parser": "^21.1.1"
-    },
     "pnpm": {
         "onlyBuiltDependencies": [
             "@vscode/vsce-sign",

@@ -1,6 +1,5 @@
 import * as vscode from 'vscode';
 
-import { EXTENSION_NAME } from './const';
 import { getLogger } from './logger';
 import { analyzeSource, hoverSource, WasmDiagnostic } from './wasm';
 
@@ -13,6 +12,7 @@ const SEVERITY_MAP: Record<WasmDiagnostic['severity'], vscode.DiagnosticSeverity
   warning: vscode.DiagnosticSeverity.Warning,
 };
 
+let wasmExtensionPath = '';
 let diagnosticsCollection: vscode.DiagnosticCollection | undefined;
 let hoverProviderDisposable: vscode.Disposable | undefined;
 let diagnosticsDisposable: vscode.Disposable | undefined;
@@ -41,10 +41,9 @@ const refreshDiagnostics = (document: vscode.TextDocument): void => {
     return;
   }
 
-  const diagnostics = analyzeSource(
-    vscode.extensions.getExtension(EXTENSION_NAME)?.extensionPath ?? '',
-    document.getText(),
-  ).map(toDiagnostic);
+  const diagnostics = analyzeSource(wasmExtensionPath, document.getText()).map(
+    toDiagnostic,
+  );
 
   diagnosticsCollection.set(document.uri, diagnostics);
 };
@@ -52,7 +51,7 @@ const refreshDiagnostics = (document: vscode.TextDocument): void => {
 export const startWasmAnalyzer = (
   extensionPath: string,
 ): vscode.Disposable[] => {
-  stopWasmAnalyzer();
+  wasmExtensionPath = extensionPath;
 
   diagnosticsCollection = vscode.languages.createDiagnosticCollection('just');
 

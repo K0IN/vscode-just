@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 import { EXTENSION_NAME, SETTINGS } from './const';
-import { workspaceRoot } from './utils';
+import { shellQuote, workspaceRoot } from './utils';
 
 let LAUNCHER: Launcher;
 
@@ -48,7 +48,7 @@ class Launcher implements vscode.Disposable {
             this.terminals.add(terminal);
         }
 
-        terminal.sendText(`${command} ${args.join(' ')}`);
+        terminal.sendText(`${shellQuote(command)} ${args.map(shellQuote).join(' ')}`);
         terminal.show();
 
         return terminal;
@@ -70,8 +70,8 @@ class Launcher implements vscode.Disposable {
         }
 
         const cmdLine = cwd
-            ? `cd "${cwd}" && ${command} ${args.join(' ')}`
-            : `${command} ${args.join(' ')}`;
+            ? `cd ${shellQuote(cwd)} && ${shellQuote(command)} ${args.map(shellQuote).join(' ')}`
+            : `${shellQuote(command)} ${args.map(shellQuote).join(' ')}`;
 
         this.dedicatedTerminal.sendText(cmdLine);
         this.dedicatedTerminal.show();

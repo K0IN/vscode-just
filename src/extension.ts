@@ -17,7 +17,7 @@ import {
 } from './recipeTree';
 import { TaskProvider } from './tasks';
 import { RecipeParsed, RecipeResponse } from './types';
-import { getJustPath } from './utils';
+import { getJustPath, shellQuote } from './utils';
 
 let recipeTreeDataProvider: RecipeTreeDataProvider | undefined;
 
@@ -262,7 +262,7 @@ async function fetchRecipeParameters(
 ): Promise<RecipeParsed['parameters']> {
     try {
         const { stdout } = await asyncExec(
-            `${getJustPath()} --justfile "${justfilePath}" --dump --dump-format=json`,
+            `${shellQuote(getJustPath())} --justfile ${shellQuote(justfilePath)} --dump --dump-format=json`,
         );
         const data = JSON.parse(stdout);
         const recipe: RecipeResponse | undefined = data.recipes?.[recipeName];

@@ -5,7 +5,7 @@ import * as vscode from 'vscode';
 
 import { EXTENSION_NAME } from './const';
 import { RecipeResponse } from './types';
-import { getJustPath } from './utils';
+import { getJustPath, shellQuote } from './utils';
 
 const asyncExec = promisify(exec);
 
@@ -133,7 +133,7 @@ export class TaskProvider implements vscode.TaskProvider {
 
         try {
             const { stdout } = await asyncExec(
-                `${getJustPath()} --justfile "${justfilePath}" --dump --dump-format=json`,
+                `${shellQuote(getJustPath())} --justfile ${shellQuote(justfilePath)} --dump --dump-format=json`,
             );
             const data = JSON.parse(stdout);
             return (Object.values(data.recipes || {}) as RecipeResponse[])

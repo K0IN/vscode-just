@@ -1,6 +1,6 @@
 # vscode-just
 
-Syntax highlighting and language support for [`just`](https://github.com/casey/just) in VS Code, with the [`just-lsp`](https://github.com/terror/just-lsp) language server bundled as a WebAssembly module — no native binary, no separate install.
+Syntax highlighting and language support for [`just`](https://github.com/casey/just) in VS Code, with the [`just-lsp`](https://github.com/terror/just-lsp) language server bundled as a WebAssembly module.
 
 [Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=k0in.vscode-just-syntax)
 

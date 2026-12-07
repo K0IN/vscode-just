@@ -10,6 +10,7 @@ import { getLauncher } from './launcher';
 import { getLogger } from './logger';
 import { startWasmAnalyzer, stopWasmAnalyzer } from './lsp';
 import {
+    JUSTFILE_GLOB,
     JustfileGroup,
     RecipeDecorationProvider,
     RecipeTreeDataProvider,
@@ -212,9 +213,41 @@ export const activate = (context: vscode.ExtensionContext) => {
     );
 
     context.subscriptions.push(
-        vscode.commands.registerCommand(COMMANDS.openJustfile, (item: JustfileGroup) => {
-            vscode.window.showTextDocument(item.justfileUri);
-        }),
+        vscode.commands.registerCommand(
+            COMMANDS.openJustfile,
+            async (item?: JustfileGroup) => {
+                // Invoked from the tree view: the item carries the justfile.
+                if (item?.justfileUri) {
+                    await vscode.window.showTextDocument(item.justfileUri);
+                    return;
+                }
+
+                // Invoked from the Command Palette: no item, so look one up.
+                const uris = await vscode.workspace.findFiles(
+                    JUSTFILE_GLOB,
+                    '**/node_modules/**',
+                );
+                if (uris.length === 0) {
+                    vscode.window.showInformationMessage('No justfile found in the workspace.');
+                    return;
+                }
+                uris.sort((a, b) => a.fsPath.localeCompare(b.fsPath));
+
+                let target = uris[0];
+                if (uris.length > 1) {
+                    const picked = await vscode.window.showQuickPick(
+                        uris.map((uri) => ({
+                            label: vscode.workspace.asRelativePath(uri),
+                            uri,
+                        })),
+                        { placeHolder: 'Select a justfile to open' },
+                    );
+                    if (!picked) return;
+                    target = picked.uri;
+                }
+                await vscode.window.showTextDocument(target);
+            },
+        ),
     );
 
     context.subscriptions.push(

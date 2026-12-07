@@ -8,7 +8,7 @@ import { getJustPath, shellQuote } from './utils';
 
 const asyncExec = promisify(exec);
 
-const JUSTFILE_GLOB = '**/{justfile,Justfile,.justfile,*.just}';
+export const JUSTFILE_GLOB = '**/{justfile,Justfile,.justfile,*.just}';
 
 export class RecipeTreeItem extends vscode.TreeItem {
     constructor(public readonly recipe: RecipeParsed) {

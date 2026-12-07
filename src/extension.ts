@@ -253,8 +253,22 @@ export const activate = (context: vscode.ExtensionContext) => {
     context.subscriptions.push(
         vscode.commands.registerCommand(
             COMMANDS.goToRecipe,
-            async (item: RecipeTreeItem) => {
-                const recipe = item.recipe;
+            async (item?: RecipeTreeItem | RecipeParsed) => {
+                let recipe: RecipeParsed | undefined;
+
+                if (item instanceof RecipeTreeItem) {
+                    recipe = item.recipe;
+                } else if (item && 'recipe' in item) {
+                    recipe = (item as { recipe: RecipeParsed }).recipe;
+                } else if (item && 'name' in item) {
+                    recipe = item as RecipeParsed;
+                }
+
+                // Invoked from the Command Palette: no item, so ask which recipe.
+                if (!recipe) {
+                    recipe = await pickRecipe();
+                    if (!recipe) return;
+                }
                 if (!recipe.justfilePath) return;
 
                 const doc = await vscode.workspace.openTextDocument(recipe.justfilePath);

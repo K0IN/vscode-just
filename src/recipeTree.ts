@@ -141,7 +141,18 @@ export class RecipeTreeDataProvider implements vscode.TreeDataProvider<vscode.Tr
         });
     }
 
+    private async checkJustInstalled(): Promise<void> {
+        let missing = false;
+        try {
+            await asyncExec(`${shellQuote(getJustPath())} --version`);
+        } catch {
+            missing = true;
+        }
+        await vscode.commands.executeCommand('setContext', 'justlang.justMissing', missing);
+    }
+
     private async fetchAllRecipes(): Promise<void> {
+        await this.checkJustInstalled();
         try {
             const justfileUris = await vscode.workspace.findFiles(
                 JUSTFILE_GLOB,

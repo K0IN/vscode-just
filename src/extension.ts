@@ -88,6 +88,9 @@ export const activate = (context: vscode.ExtensionContext) => {
                 teardownTaskProvider();
                 setupTaskProvider();
             }
+            if (e.affectsConfiguration(`${EXTENSION_NAME}.${SETTINGS.justPath}`)) {
+                recipeTreeDataProvider?.refresh();
+            }
         }),
     );
 

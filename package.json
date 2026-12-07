@@ -175,6 +175,13 @@
                 }
             ]
         },
+        "viewsWelcome": [
+            {
+                "view": "justRecipes",
+                "contents": "$(warning) `just` was not found.\n\nInstall it to list and run recipes. See the [installation instructions](https://github.com/casey/just#installation).\n\nIf it is already installed, set the path in [settings](command:workbench.action.openSettings?%5B%22justlang.justPath%22%5D) and refresh.\n\n[Refresh](command:justlang.refreshRecipes)",
+                "when": "justlang.justMissing"
+            }
+        ],
         "menus": {
             "view/title": [
                 {
